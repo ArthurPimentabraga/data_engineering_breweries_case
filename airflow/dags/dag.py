@@ -28,16 +28,16 @@ with DAG(
         provide_context=True,
     )
 
-    bronze = BashOperator(
-        task_id="source_to_bronze",
-        trigger_rule=TriggerRule.ALL_SUCCESS,
-        bash_command=(
-            "source /opt/airflow/venv/bin/activate && "
-            "spark-submit --master local[*] --deploy-mode client "
-            "/opt/airflow/data_engineering_breweries_case/bronze/job.py "
-            "--custom_args '{{ {'brewery_metadata': ti.xcom_pull(task_ids='get_breweries_metadata')} | tojson }}'"
-        ),
-    )
+    # bronze = BashOperator(
+    #     task_id="source_to_bronze",
+    #     trigger_rule=TriggerRule.ALL_SUCCESS,
+    #     bash_command=(
+    #         "source /opt/airflow/venv/bin/activate && "
+    #         "spark-submit --master local[*] --deploy-mode client "
+    #         "/opt/airflow/data_engineering_breweries_case/bronze/job.py "
+    #         "--custom_args '{{ {'brewery_metadata': ti.xcom_pull(task_ids='get_breweries_metadata')} | tojson }}'"
+    #     ),
+    # )
 
     silver = BashOperator(
         task_id="bronze_to_silver",
